@@ -18,16 +18,6 @@ print(df["unit_price"].astype(str).head(20))
 print(df.dtypes)
 
 # Revenue calculation
-df["unit_price"] = (
-    df["unit_price"]
-    .astype(str)
-    .str.replace("$", "", regex=False)
-    .str.replace(",", "", regex=False)
-)
-
-df["unit_price"] = pd.to_numeric(df["unit_price"], errors="coerce")
-df["quantity_sold"] = pd.to_numeric(df["quantity_sold"], errors="coerce")
-
 df["revenue"] = df["unit_price"] * df["quantity_sold"]
 
 print(df.head())
